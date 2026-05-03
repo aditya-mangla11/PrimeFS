@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package coordinator;
+
+service Coordinator {
+  rpc Heartbeat (HeartbeatRequest) returns (HeartbeatResponse) {}
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  string current_file = 2;
+  int32 processed_count = 3;
+  repeated int64 primes = 4;
+  bool is_idle = 5;
+  bool work_completed = 6;
+}
+
+message HeartbeatResponse {
+  string assign_filename = 1; // empty means no assignment
+  int32 resume_from = 2; // line index to resume from (0-based)
+  repeated int64 primes = 3; // These are the primes found by prev worker in we are resuming
+}
